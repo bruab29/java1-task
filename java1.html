@@ -1,0 +1,54 @@
+<html>
+    <head>
+        <title>shopping calculater</title>
+        <style>
+            body{
+                font-style: Arial;
+                text-align: center;
+                margin-top: 50px;
+            }
+            input,button{
+                padding: 10px;
+                margin: 5px;
+            }
+            .box{
+                 border: 1px solid #ccc;
+                 padding: 20px;
+                 display: inline-block;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="box">
+            <h2>Shopping calculater</h2>
+            <input type="number" id="subtotal" placeholder="Enter subtotal"><br>
+            <input type="text"   id="region"   placeholder="Enter region & use small letter"><br>
+            <button onclick="calculate()">calculate</button>
+            <p id="result"></p>
+        </div>
+        <script>
+            function calculate(){
+                let subtotal= Number(document.getElementById("subtotal").value);
+                let region= document.getElementById("region").value;
+                let discount= 0;
+                if (region==="east") {
+                    discount=15;
+                }
+                let afterdiscount= subtotal - discount;
+                let tax = afterdiscount * 0.08;
+                let finalAmount = afterdiscount + tax
+                
+                let message=""
+                message += "finalAmount:$" + finalAmount.toFixed(2);
+                message += "<br>"
+                if (region==="east") {
+                    message = message + "discount Applied: YES"
+                } else {
+                    message = message + "Discount Applied: No"
+                }
+
+                document.getElementById("result").innerHTML= message
+            }
+        </script>
+    </body>
+</html>
